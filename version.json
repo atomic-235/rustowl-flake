@@ -1,0 +1,7 @@
+{
+  "version": "0.4.0",
+  "assets": {
+    "x86_64-linux": "sha256-BUyJR7q/OLmGjiBDGxCSBP8ihkrklnPQ4JZ4R9bXZ5o=",
+    "aarch64-linux": "sha256-43TIByQGWwB8VIaLtbhwWIJE408254B9aMV4tcHerSo="
+  }
+}
