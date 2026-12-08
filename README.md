@@ -3,8 +3,9 @@
 [RustOwl](https://github.com/cordx56/rustowl) — ownership and lifetime
 visualisation for Rust — packaged from the upstream release binaries.
 
-Nothing is rebuilt: the flake pins the version and the sha256 of each upstream
-asset in `version.json`, and installs the binaries with `autoPatchelfHook`.
+Nothing is compiled: the flake pins the version and the sha256 of every
+upstream asset in `version.json`, and installs the binaries with
+`autoPatchelfHook`.
 
 ## Packages
 
@@ -38,16 +39,16 @@ rustowl resolves the driver relative to its own path.
 
 ## Toolchain
 
-`rustowlc` is built against the Rust channel named in the sysroot directory
-(`toolchainChannel` in `package.nix`, currently `1.95.0`) and links that
-channel's `librustc_driver-*.so`. This flake does **not** ship a toolchain:
-rustowl downloads and unpacks the matching one itself on first run. So the
-binaries are pinned by Nix, the toolchain is not.
+`rustowlc` links the `librustc_driver-*.so` of the channel it was built
+against, so the sysroot next to it has to be a complete toolchain of that
+channel. The flake fetches the matching official Rust components (`rustc`,
+`rust-std`, `cargo`) for `toolchain` in `version.json`, patches them the same
+way, and lays them out as that sysroot. Nothing is downloaded at runtime.
 
 ## Updates
 
-Bump `version` and the asset hashes in `version.json`, and `toolchainChannel`
-in `package.nix` when upstream builds against another channel. There is no CI
+Bump `version` and the asset hashes in `version.json`; bump `toolchain` and
+`toolchainAssets` when upstream builds against another channel. There is no CI
 workflow for this yet.
 
 Supported: `x86_64-linux`, `aarch64-linux`.
